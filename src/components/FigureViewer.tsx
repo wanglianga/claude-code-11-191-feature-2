@@ -93,7 +93,21 @@ function focusMeta(n: LineNo) {
   return LINE_FOCUS[n === 1 ? "1" : "2"];
 }
 
-export default function FigureViewer() {
+/** 题图布局稳定后通知答题页重新校准滚动位置（图片/分层到达会改变高度）。 */
+function notifyFigureReady(variant: string): void {
+  window.dispatchEvent(new CustomEvent("wb:figure-ready", { detail: { key: "A19", variant } }));
+}
+
+export default function FigureViewer({
+  variant = "layers",
+  staleMark = false,
+  staleVersion = 1,
+}: {
+  variant?: "layers" | "corrected-v2";
+  /** 改版未确认时，在旧版分层图上挂“旧版”标记，避免返回页静默恢复旧画面。 */
+  staleMark?: boolean;
+  staleVersion?: number;
+}) {
   const [baseInner, setBaseInner] = useState<string | null>(null);
   const [baseStatus, setBaseStatus] = useState<LayerStatus>("loading");
   const [lineInner, setLineInner] = useState<Record<LineNo, string | null>>({ 1: null, 2: null });
@@ -110,7 +124,9 @@ export default function FigureViewer() {
   }, []);
 
   // 进入 A19：只加载轻量概览层；两条参考线明细绝不预取。
+  // 学生在改版核对中切换到「更正版 v2」时改为展示 geometry-v2.svg，不再拉分层。
   useEffect(() => {
+    if (variant === "corrected-v2") return;
     wbMetrics.mark("figure:base:start:A19");
     loadLayerInner("a19-overview")
       .then((inner) => {
@@ -119,14 +135,33 @@ export default function FigureViewer() {
         setBaseStatus("ready");
         requestAnimationFrame(() =>
           requestAnimationFrame(() => {
-            if (aliveRef.current) wbMetrics.mark("figure:base:ready:A19");
+            if (aliveRef.current) {
+              wbMetrics.mark("figure:base:ready:A19");
+              notifyFigureReady("layers-v1");
+            }
           }),
         );
       })
       .catch(() => {
         if (aliveRef.current) setBaseStatus("error");
       });
-  }, []);
+  }, [variant]);
+
+  // 更正版 v2 题图（出题人在另一标签页更正后随版本号切换）。
+  const [v2State, setV2State] = useState<LayerStatus>("loading");
+  useEffect(() => {
+    if (variant !== "corrected-v2") return;
+    setV2State("loading");
+    wbMetrics.mark("figure:v2:start:A19");
+    const img = new Image();
+    img.onload = () => {
+      setV2State("ready");
+      wbMetrics.mark("figure:v2:ready:A19");
+      requestAnimationFrame(() => requestAnimationFrame(() => notifyFigureReady("corrected-v2")));
+    };
+    img.onerror = () => setV2State("error");
+    img.src = "lessons/geometry-v2.svg";
+  }, [variant]);
 
   const focusLine = useCallback((n: LineNo) => {
     setZoom(1);
@@ -190,6 +225,37 @@ export default function FigureViewer() {
   const line1Meta = FIGURE_LAYERS.find((l) => l.id === "a19-line-1");
   const line2Meta = FIGURE_LAYERS.find((l) => l.id === "a19-line-2");
 
+  if (variant === "corrected-v2") {
+    return (
+      <div
+        id="diagram"
+        className="figure-viewer figure-viewer-v2"
+        data-figure-viewer="a19-v2"
+        data-figure-state={v2State}
+        data-figure-version="2"
+      >
+        <div className="figure-stage-wrap figure-stage-wrap-v2">
+          <div className="figure-version-ribbon" data-figure-ribbon="v2">
+            新版题图 v2 · 出题人更正版
+          </div>
+          {v2State === "loading" && <div className="figure-skeleton">新版题图加载中…（答案框可直接书写）</div>}
+          <img
+            className="figure-v2-img"
+            data-figure-v2=""
+            src="lessons/geometry-v2.svg"
+            alt="更正后的甲册第 19 题参考图（v2）：波线族已更正，两条深青参考线仍为 #16516c 实线"
+            style={{ visibility: v2State === "ready" ? "visible" : "hidden" }}
+          />
+          {v2State === "error" && <div className="figure-badge figure-badge-error">新版题图加载失败</div>}
+        </div>
+        <p className="figure-meta" data-figure-meta>
+          当前展示出题人更正的 <code>lessons/geometry-v2.svg</code>（SHA-256 <code>72604796…c231</code>）。
+          旧版分层题图仍保留在草稿核对流程中，确认已核对新版后可继续提交。
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div
       id="diagram"
@@ -202,6 +268,11 @@ export default function FigureViewer() {
       data-line2-state={lineStatus[2]}
     >
       <div className="figure-stage-wrap">
+        {staleMark && (
+          <div className="figure-version-ribbon figure-version-ribbon-stale" data-figure-ribbon="v1-stale">
+            旧版题图 v{staleVersion} · 草稿基于此版，新版待核对
+          </div>
+        )}
         {baseStatus !== "ready" && (
           <div className="figure-skeleton" role="status" aria-live="polite">
             {baseStatus === "error" ? "题图概览加载失败，请刷新重试" : "题图概览分层加载中…（答案框可直接书写，无需等待）"}

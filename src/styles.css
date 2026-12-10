@@ -1094,3 +1094,322 @@ textarea:focus-visible {
     transition: none;
   }
 }
+
+/* ---------- 解析入口 / 后退续答 / 改版核对（feature-2） ---------- */
+
+.question-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 14px 0 6px;
+}
+
+.analysis-entry {
+  text-decoration: none;
+  border-color: var(--teal-600);
+  color: var(--teal-800);
+  background: var(--teal-50);
+}
+
+.analysis-entry:hover {
+  background: var(--teal-100);
+}
+
+.analysis-entry-arrow {
+  margin-left: 4px;
+  font-weight: 900;
+}
+
+.btn-author {
+  min-height: 40px;
+  padding: 7px 16px;
+  font-size: 14px;
+  border-radius: 10px;
+  background: var(--amber-bg);
+  border-color: #e3c07a;
+  color: var(--amber);
+}
+
+.btn-author:hover {
+  background: #f8e7c4;
+}
+
+.question-tools-hint {
+  flex: 1 1 240px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.btn-primary:disabled,
+button#submit:disabled {
+  background: #9fb8c0;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.85;
+  transform: none;
+}
+
+.submit-lock-hint {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--red);
+}
+
+/* 改版核对面板 */
+.version-gate {
+  margin: 14px 0 4px;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  border: 2px solid var(--line);
+  background: var(--card);
+}
+
+.version-gate-stale {
+  border-color: #e0a99f;
+  background: var(--red-bg);
+  box-shadow: 0 6px 20px rgba(179, 38, 30, 0.1);
+}
+
+.version-gate-confirmed {
+  border-color: #9fd3b6;
+  background: var(--green-bg);
+}
+
+.version-gate-current {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--teal-50);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--teal-800);
+  font-weight: 600;
+}
+
+.version-gate-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: var(--red);
+}
+
+.version-gate-ok {
+  color: var(--green);
+}
+
+.version-gate-text {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.version-gate-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.version-gate-meta {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+/* 题图版本缎带 */
+.figure-stage-wrap {
+  position: relative;
+}
+
+.figure-version-ribbon {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  max-width: calc(100% - 20px);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+  box-shadow: 0 4px 14px rgba(15, 61, 74, 0.18);
+  pointer-events: none;
+}
+
+.figure-version-ribbon-stale {
+  background: var(--red);
+  color: #fff;
+  /* 概览层左上角自带 “geometry · A19” 标题，旧版缎带改放右上角避免遮挡 */
+  left: auto;
+  right: 10px;
+}
+
+.figure-viewer-v2 .figure-version-ribbon {
+  background: var(--green);
+  color: #fff;
+}
+
+.figure-v2-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #e6f3f4;
+}
+
+.figure-stage-wrap-v2 {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 8px;
+}
+
+/* 完整解析页 */
+.analysis-view {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px 28px 30px;
+  box-shadow: var(--shadow);
+}
+
+.analysis-header .q-heading {
+  margin: 6px 0 8px;
+}
+
+.analysis-lead {
+  margin: 0 0 16px;
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+
+.analysis-revision-notice {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--amber-bg);
+  border: 2px solid #e3c07a;
+  color: var(--amber);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.analysis-figure-card {
+  margin: 18px 0 22px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--teal-50);
+}
+
+.analysis-figure-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px;
+  min-height: 200px;
+}
+
+.analysis-figure-wrap img#analysis-figure {
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  display: block;
+}
+
+.analysis-note {
+  margin: 10px 2px 4px;
+  font-weight: 800;
+  color: var(--teal-800);
+  font-size: 15px;
+}
+
+.analysis-figure-meta {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.analysis-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.analysis-step {
+  padding: 14px 16px;
+  border-left: 4px solid var(--teal-600);
+  background: var(--paper);
+  border-radius: 0 12px 12px 0;
+}
+
+.analysis-step h3 {
+  margin: 0 0 6px;
+  font-size: 16.5px;
+  color: var(--teal-900);
+}
+
+.analysis-step p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.analysis-formula {
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  background: var(--teal-900);
+  color: #eaf6f8;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.analysis-conclusion {
+  margin-top: 6px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--green-bg);
+  border: 1px solid #9fd3b6;
+  color: var(--green);
+  font-size: 15px;
+}
+
+.analysis-return {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.analysis-back-link {
+  text-decoration: none;
+}
+
+.analysis-back-hint {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 720px) {
+  .analysis-view {
+    padding: 18px 14px 22px;
+  }
+
+  .version-gate-actions .btn {
+    width: 100%;
+  }
+
+  .question-tools .btn {
+    flex: 1 1 auto;
+  }
+}

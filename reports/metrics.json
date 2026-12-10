@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-10T18:34:03.601Z",
+    "generatedAt": "2026-12-10T19:52:19.682Z",
     "base": "http://127.0.0.1:8770",
     "throttle": {
       "offline": false,
@@ -16,8 +16,8 @@
   },
   "runs": {
     "r1_text_only": {
-      "firstSaveMs": 764,
-      "answerReadyMs": 686,
+      "firstSaveMs": 900,
+      "answerReadyMs": 754,
       "geometryRequests": 0,
       "figureBytes": 0,
       "screen": {
@@ -25,7 +25,7 @@
         "prompt": "写出一个与给定条件相符的比例，并解释理由。",
         "answer": "流程一·只答文字题：3∶5 = 6∶10，两个比的比值都是 3/5，前后项单位一致。",
         "answerDisabled": false,
-        "message": "草稿已自动保存 · B19 · 18:34:05",
+        "message": "草稿已自动保存 · B19 · 19:52:21",
         "figureViewer": false
       },
       "storage": {
@@ -39,11 +39,11 @@
       "screenshot": "reports/screenshots/r1-01-b19-written.png"
     },
     "r0_control": {
-      "firstSaveMs": 1038,
+      "firstSaveMs": 1219,
       "saveMarks": [
-        1038,
-        2696,
-        4340
+        1219,
+        2871,
+        4513
       ],
       "idleDeltas": [
         {
@@ -63,16 +63,16 @@
       "screenshot": "reports/screenshots/r0-01-control-three-writes.png"
     },
     "r2_catalog_geometry": {
-      "b19FirstSaveMs": 1082,
+      "b19FirstSaveMs": 966,
       "a19": {
-        "navClickMark": 1329,
-        "answerReadyDeltaMs": 8,
-        "figureDiscernibleDeltaMs": 355,
-        "wallMs": 423,
+        "navClickMark": 1164,
+        "answerReadyDeltaMs": 14,
+        "figureDiscernibleDeltaMs": 354,
+        "wallMs": 403,
         "answerDisabled": false
       },
       "line1": {
-        "clearMs": 839,
+        "clearMs": 902,
         "probe": {
           "ok": true,
           "darkPixels": 6430,
@@ -88,8 +88,8 @@
         "budget": 722774
       },
       "line2": {
-        "clearMs": 765,
-        "wallMs": 1356,
+        "clearMs": 764,
+        "wallMs": 1407,
         "probe": {
           "ok": true,
           "darkPixels": 6417,
@@ -121,21 +121,21 @@
         {
           "url": "/",
           "status": 200,
-          "wire": 671,
+          "wire": 688,
           "fromCache": false,
           "failed": null
         },
         {
-          "url": "/assets/index-Bya60N7l.js",
+          "url": "/assets/index-CIrljaHe.js",
           "status": 200,
-          "wire": 215711,
+          "wire": 238540,
           "fromCache": false,
           "failed": null
         },
         {
-          "url": "/assets/index-DToHko9H.css",
+          "url": "/assets/index-gTei8BaP.css",
           "status": 200,
-          "wire": 14147,
+          "wire": 18376,
           "fromCache": false,
           "failed": null
         },
@@ -143,6 +143,13 @@
           "url": "/lessons/B19.json",
           "status": 200,
           "wire": 119,
+          "fromCache": false,
+          "failed": null
+        },
+        {
+          "url": "/lessons/figure-versions.json",
+          "status": 200,
+          "wire": 1349,
           "fromCache": false,
           "failed": null
         },
@@ -196,7 +203,7 @@
         "heading": "乙册第 19 题",
         "answer": "加载中返回乙册后新输入：这份草稿必须归属 B19",
         "answerDisabled": false,
-        "message": "草稿已自动保存 · B19 · 18:34:26",
+        "message": "草稿已自动保存 · B19 · 19:52:43",
         "figureViewer": false,
         "diagramImg": false
       },
@@ -217,7 +224,7 @@
         "heading": "乙册第 19 题",
         "answer": "加载中返回乙册后新输入：这份草稿必须归属 B19",
         "answerDisabled": false,
-        "message": "草稿已自动保存 · B19 · 18:34:31",
+        "message": "草稿已自动保存 · B19 · 19:52:49",
         "figureViewer": false,
         "diagramImg": false
       },
@@ -237,12 +244,12 @@
     {
       "name": "R1 打开到第一笔草稿实际保存 ≤1500ms",
       "pass": true,
-      "detail": "{\"firstSaveMs\":764,\"answerReadyMs\":686,\"wallFillMs\":3566}"
+      "detail": "{\"firstSaveMs\":900,\"answerReadyMs\":754,\"wallFillMs\":3827}"
     },
     {
       "name": "R1 文字题答案框未被禁用",
       "pass": true,
-      "detail": "{\"heading\":\"乙册第 19 题\",\"prompt\":\"写出一个与给定条件相符的比例，并解释理由。\",\"answer\":\"流程一·只答文字题：3∶5 = 6∶10，两个比的比值都是 3/5，前后项单位一致。\",\"answerDisabled\":false,\"message\":\"草稿已自动保存 · B19 · 18:34:05\",\"figureViewer\":false}"
+      "detail": "{\"heading\":\"乙册第 19 题\",\"prompt\":\"写出一个与给定条件相符的比例，并解释理由。\",\"answer\":\"流程一·只答文字题：3∶5 = 6∶10，两个比的比值都是 3/5，前后项单位一致。\",\"answerDisabled\":false,\"message\":\"草稿已自动保存 · B19 · 19:52:21\",\"figureViewer\":false}"
     },
     {
       "name": "R1 首写前/全程几何题图未发起任何下载",
@@ -252,7 +259,7 @@
     {
       "name": "R1 画面确为乙册第19题文字题且无题图查看器",
       "pass": true,
-      "detail": "{\"heading\":\"乙册第 19 题\",\"prompt\":\"写出一个与给定条件相符的比例，并解释理由。\",\"answer\":\"流程一·只答文字题：3∶5 = 6∶10，两个比的比值都是 3/5，前后项单位一致。\",\"answerDisabled\":false,\"message\":\"草稿已自动保存 · B19 · 18:34:05\",\"figureViewer\":false}"
+      "detail": "{\"heading\":\"乙册第 19 题\",\"prompt\":\"写出一个与给定条件相符的比例，并解释理由。\",\"answer\":\"流程一·只答文字题：3∶5 = 6∶10，两个比的比值都是 3/5，前后项单位一致。\",\"answerDisabled\":false,\"message\":\"草稿已自动保存 · B19 · 19:52:21\",\"figureViewer\":false}"
     },
     {
       "name": "R1 草稿写入 B19 专属键且内容一致",
@@ -267,7 +274,7 @@
     {
       "name": "R0 三次写入均产生保存标记且时间递增",
       "pass": true,
-      "detail": "[1038,2696,4340]"
+      "detail": "[1219,2871,4513]"
     },
     {
       "name": "R0 三次写入后 localStorage 为第三次内容",
@@ -297,12 +304,12 @@
     {
       "name": "R2 点选 A19 后答案框可写（无 disabled）",
       "pass": true,
-      "detail": "{\"a19WritableDeltaMs\":8,\"wallMs\":423}"
+      "detail": "{\"a19WritableDeltaMs\":14,\"wallMs\":403}"
     },
     {
       "name": "R2 选择几何题→题图可辨 ≤3000ms",
       "pass": true,
-      "detail": "{\"discernibleDeltaMs\":355,\"baseBytes\":132532}"
+      "detail": "{\"discernibleDeltaMs\":354,\"baseBytes\":132532}"
     },
     {
       "name": "R2 题图分层仅在进入 A19 后请求",
@@ -327,7 +334,7 @@
     {
       "name": "R2 跳到线②新增资料量为 line-2 分层且 >0",
       "pass": true,
-      "detail": "{\"addedBytes\":398427,\"clearDeltaMs\":765,\"wallMs\":1356}"
+      "detail": "{\"addedBytes\":398427,\"clearDeltaMs\":764,\"wallMs\":1407}"
     },
     {
       "name": "R2 回看线①不重复传输（0 新增字节、0 新请求、命中内存缓存标记）",
@@ -362,7 +369,7 @@
     {
       "name": "r3_race_loading 返回后画面是乙册文字题且无几何题图",
       "pass": true,
-      "detail": "{\"heading\":\"乙册第 19 题\",\"answer\":\"加载中返回乙册后新输入：这份草稿必须归属 B19\",\"answerDisabled\":false,\"message\":\"草稿已自动保存 · B19 · 18:34:26\",\"figureViewer\":false,\"diagramImg\":false}"
+      "detail": "{\"heading\":\"乙册第 19 题\",\"answer\":\"加载中返回乙册后新输入：这份草稿必须归属 B19\",\"answerDisabled\":false,\"message\":\"草稿已自动保存 · B19 · 19:52:43\",\"figureViewer\":false,\"diagramImg\":false}"
     },
     {
       "name": "r3_race_loading 答案框内容是 B19 新输入，未被 A19 迟到草稿填入",
@@ -397,7 +404,7 @@
     {
       "name": "r4_race_natural 返回后画面是乙册文字题且无几何题图",
       "pass": true,
-      "detail": "{\"heading\":\"乙册第 19 题\",\"answer\":\"加载中返回乙册后新输入：这份草稿必须归属 B19\",\"answerDisabled\":false,\"message\":\"草稿已自动保存 · B19 · 18:34:31\",\"figureViewer\":false,\"diagramImg\":false}"
+      "detail": "{\"heading\":\"乙册第 19 题\",\"answer\":\"加载中返回乙册后新输入：这份草稿必须归属 B19\",\"answerDisabled\":false,\"message\":\"草稿已自动保存 · B19 · 19:52:49\",\"figureViewer\":false,\"diagramImg\":false}"
     },
     {
       "name": "r4_race_natural 答案框内容是 B19 新输入，未被 A19 迟到草稿填入",

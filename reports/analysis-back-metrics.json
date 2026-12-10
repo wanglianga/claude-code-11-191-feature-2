@@ -1,0 +1,797 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-10T19:51:15.841Z",
+    "base": "http://127.0.0.1:8771",
+    "chromium": "/home/node/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+    "node": "v22.14.0",
+    "note": "全新 BrowserContext（空缓存）；真实 <a> 解析入口 + page.goBack() 真实历史；未做网络节流（本机静态托管，计时反映恢复逻辑与缓存）",
+    "s1Context": "new BrowserContext #1 (S1-S3 shared)"
+  },
+  "s1_roundtrips": [
+    {
+      "round": 1,
+      "expected": {
+        "selStart": 10,
+        "selEnd": 10,
+        "scrollY": 1028
+      },
+      "restored": {
+        "selStart": 10,
+        "selEnd": 10,
+        "scrollY": 1028,
+        "active": "answer"
+      },
+      "inputReadyMs": 23,
+      "wallBackMs": 535,
+      "via": "session-snapshot",
+      "navigationType": "back_forward",
+      "analysis": {
+        "appReadyMarkMs": 69.5,
+        "appStartMarkMs": null,
+        "resource": {
+          "url": "/lessons/analysis.svg",
+          "transferSize": 1084463,
+          "encodedBodySize": 1084163,
+          "durationMs": 13,
+          "fromCache": false
+        },
+        "cdp": {
+          "status": 200,
+          "fromCache": false,
+          "wireDataLength": 1084163,
+          "encodedDataLength": 1084358
+        }
+      },
+      "caretOk": true,
+      "scrollOk": true,
+      "draftOk": true,
+      "readyOk": true,
+      "probeOk": true
+    },
+    {
+      "round": 2,
+      "expected": {
+        "selStart": 18,
+        "selEnd": 18,
+        "scrollY": 1028
+      },
+      "restored": {
+        "selStart": 18,
+        "selEnd": 18,
+        "scrollY": 1028,
+        "active": "answer"
+      },
+      "inputReadyMs": 36,
+      "wallBackMs": 709,
+      "via": "session-snapshot",
+      "navigationType": "back_forward",
+      "analysis": {
+        "appReadyMarkMs": 55.700000000186265,
+        "appStartMarkMs": null,
+        "resource": {
+          "url": "/lessons/analysis.svg",
+          "transferSize": 0,
+          "encodedBodySize": 1084163,
+          "durationMs": 2,
+          "fromCache": true
+        },
+        "cdp": {
+          "status": 200,
+          "fromCache": true,
+          "wireDataLength": 1084163,
+          "encodedDataLength": 0
+        }
+      },
+      "caretOk": true,
+      "scrollOk": true,
+      "draftOk": true,
+      "readyOk": true,
+      "probeOk": true
+    },
+    {
+      "round": 3,
+      "expected": {
+        "selStart": 26,
+        "selEnd": 26,
+        "scrollY": 1028
+      },
+      "restored": {
+        "selStart": 26,
+        "selEnd": 26,
+        "scrollY": 1028,
+        "active": "answer"
+      },
+      "inputReadyMs": 34,
+      "wallBackMs": 700,
+      "via": "session-snapshot",
+      "navigationType": "back_forward",
+      "analysis": {
+        "appReadyMarkMs": 29.899999999441206,
+        "appStartMarkMs": null,
+        "resource": {
+          "url": "/lessons/analysis.svg",
+          "transferSize": 0,
+          "encodedBodySize": 1084163,
+          "durationMs": 0,
+          "fromCache": true
+        },
+        "cdp": {
+          "status": 200,
+          "fromCache": true,
+          "wireDataLength": 1084163,
+          "encodedDataLength": 0
+        }
+      },
+      "caretOk": true,
+      "scrollOk": true,
+      "draftOk": true,
+      "readyOk": true,
+      "probeOk": true
+    }
+  ],
+  "s2_revise_back": {
+    "authorRev": "2",
+    "authorGate": "stale",
+    "noticeText": "出题人已在另一标签页更正本题题图（当前版本 v2）。返回答题页后，你的旧草稿将保留供查看， 并需确认已核对新版题图才能继续提交。",
+    "expected": {
+      "selStart": 12,
+      "selEnd": 12,
+      "scrollY": 1028
+    },
+    "restored": {
+      "selStart": 12,
+      "selEnd": 12,
+      "scrollY": 1028,
+      "submitDisabled": true,
+      "gate": "stale"
+    },
+    "gate": {
+      "status": "stale",
+      "oldV": "1",
+      "newV": "2",
+      "title": "⚠️ 题图已换版（v1 → v2），当前答案尚未对新版核实",
+      "banner": "出题人已在另一标签页更正《A19》的题图。你刚才的草稿（基于旧版 v1） 已原样保留在下方答案框中供查看；在确认核对新版题图之前，「交答案」保持锁定，不会把旧稿当作新版答案提交。",
+      "ribbon": "旧版题图 v1 · 草稿基于此版，新版待核对",
+      "check": "版本核对：本机修订 v2 · 服务端清单 v1 · 清单往返 74 ms · 判定来源 combined",
+      "viewNewExists": true,
+      "confirmExists": true
+    },
+    "versionCheck": {
+      "events": [
+        {
+          "key": "A19",
+          "phase": "local",
+          "stale": true,
+          "current": 2
+        },
+        {
+          "key": "A19",
+          "phase": "manifest",
+          "stale": true,
+          "current": 2,
+          "checkMs": 74,
+          "source": "combined"
+        }
+      ],
+      "manifest": [
+        {
+          "transferSize": 1649,
+          "durationMs": 15
+        }
+      ]
+    },
+    "checkWaitMs": 74,
+    "backWallMs": 588,
+    "inputReadyMs": 23,
+    "finalSubmit": {
+      "mirror": "A19 | S1同题往返草稿：甲册A19，点P是两条参考线交点，约(276,219)；①／斜率约-0.66，②＼斜率约+0.66。",
+      "reviewItem": true,
+      "submitMark": 2571.7999999998137
+    }
+  },
+  "s3_bookmark": {
+    "bookmarkOpenWallMs": 469,
+    "bookmarkAnalysisResource": {
+      "url": "/lessons/analysis.svg",
+      "transferSize": 0,
+      "encodedBodySize": 1084163,
+      "durationMs": 2,
+      "fromCache": true
+    },
+    "back": {
+      "wallMs": 682,
+      "inputReadyMs": 25,
+      "via": "session-snapshot"
+    },
+    "coldVsWarm": {
+      "cold": {
+        "transferSize": 1084463,
+        "durationMs": 13,
+        "fromCache": false
+      },
+      "warm": [
+        {
+          "transferSize": 0,
+          "durationMs": 2,
+          "fromCache": true
+        },
+        {
+          "transferSize": 0,
+          "durationMs": 0,
+          "fromCache": true
+        },
+        {
+          "transferSize": 0,
+          "durationMs": 2,
+          "fromCache": true
+        }
+      ]
+    }
+  },
+  "s4_two_same_no": {
+    "historyLengthAtBAnalysis": 5,
+    "snapA": {
+      "selStart": 14,
+      "selEnd": 14,
+      "scrollY": 1028
+    },
+    "snapB": {
+      "selStart": 10,
+      "selEnd": 10,
+      "scrollY": 360
+    },
+    "backB": {
+      "state": {
+        "sel": [
+          10,
+          10
+        ],
+        "scrollY": 360,
+        "inputReadyMs": 96,
+        "wallMs": 693
+      }
+    },
+    "backA": {
+      "state": {
+        "sel": [
+          14,
+          14
+        ],
+        "scrollY": 1028,
+        "inputReadyMs": 83,
+        "wallMs": 770
+      },
+      "gate": "stale"
+    },
+    "revisions": {
+      "A19": "2",
+      "B19": null
+    },
+    "aAnalysisResource": {
+      "url": "/lessons/analysis.svg",
+      "transferSize": 0,
+      "encodedBodySize": 1084163,
+      "durationMs": 0,
+      "fromCache": true
+    }
+  },
+  "s5_close_restore": {
+    "profileDir": "/tmp/wb-ab-close-profile-7979",
+    "mechanism": "launchPersistentContext(同 Profile) + 关闭主标签 + 新建标签导航到关闭前最后 URL；headed Ctrl+Shift+T 在本容器不可用（见报告局限）",
+    "preClose": {
+      "lsKeys": [
+        "wb:analysis-scroll:A19",
+        "practice-draft:B19",
+        "practice-draft-version:B19",
+        "wb:analysis-scroll:B19",
+        "wb:draft-meta:B19",
+        "practice-draft:A19",
+        "practice-revision:A19",
+        "wb:view-state:B19",
+        "wb:view-state:A19",
+        "practice-draft-version:A19",
+        "wb:draft-meta:A19"
+      ],
+      "revisionA": "2",
+      "draftVerA": "1",
+      "viewStateA": "{\"key\":\"A19\",\"selStart\":12,\"selEnd\":12,\"scrollX\":0,\"scrollY\":0,\"at\":1796932304034,\"draftChars\":46,\"figureRevision\":2}",
+      "sessionKeys": [
+        "wb:return-snapshot:A19",
+        "wb:return-snapshot:B19"
+      ],
+      "liveScrollY": 1028
+    },
+    "retention": {
+      "localStorage": {
+        "wb:analysis-scroll:A19": {
+          "chars": 1,
+          "utf8Bytes": 1
+        },
+        "practice-draft:B19": {
+          "chars": 40,
+          "utf8Bytes": 93
+        },
+        "practice-draft-version:B19": {
+          "chars": 1,
+          "utf8Bytes": 1
+        },
+        "wb:analysis-scroll:B19": {
+          "chars": 3,
+          "utf8Bytes": 3
+        },
+        "practice-draft:A19": {
+          "chars": 46,
+          "utf8Bytes": 99
+        },
+        "practice-revision:A19": {
+          "chars": 1,
+          "utf8Bytes": 1
+        },
+        "wb:draft-meta:B19": {
+          "chars": 52,
+          "utf8Bytes": 52
+        },
+        "wb:view-state:A19": {
+          "chars": 120,
+          "utf8Bytes": 120
+        },
+        "wb:view-state:B19": {
+          "chars": 117,
+          "utf8Bytes": 117
+        },
+        "practice-draft-version:A19": {
+          "chars": 1,
+          "utf8Bytes": 1
+        },
+        "wb:draft-meta:A19": {
+          "chars": 52,
+          "utf8Bytes": 52
+        }
+      },
+      "sessionStorage": {},
+      "historyLength": 2,
+      "navigationType": "navigate",
+      "returnInfo": {
+        "key": "A19",
+        "via": "local-view-state",
+        "selStart": 12,
+        "selEnd": 12,
+        "scrollY": 1028,
+        "inputReadyMs": 29,
+        "navigationType": "navigate"
+      },
+      "active": "answer",
+      "aState": {
+        "value": "S5关闭恢复轮·甲册A19旧草稿：基于v1参考线，交点P≈(276,219)，等待核对v2。",
+        "sel": [
+          12,
+          12
+        ],
+        "scrollY": 1028,
+        "submitDisabled": true,
+        "gate": "stale"
+      }
+    },
+    "bRestored": {
+      "value": "S5关闭恢复轮·乙册B19草稿：比例2∶4=1∶2，比值1/2，前后项单位一致。",
+      "sel": [
+        9,
+        9
+      ],
+      "scrollY": 300,
+      "submitDisabled": false,
+      "gate": "current",
+      "retVia": "local-view-state",
+      "retMs": 924,
+      "active": "answer",
+      "storedView": {
+        "key": "B19",
+        "selStart": 9,
+        "selEnd": 9,
+        "scrollX": 0,
+        "scrollY": 300,
+        "at": 1796932307490,
+        "draftChars": 40,
+        "figureRevision": 1
+      }
+    },
+    "aAnalysisCold": {
+      "fromCache": false,
+      "wire": 1084163,
+      "encoded": 1084358
+    }
+  },
+  "compatibility": {
+    "heading": "乙册第 19 题 · 完整解析",
+    "note": "解析图已打开 · B19",
+    "back": "/?case=2&key=B19",
+    "fig": "figure/b19-analysis.svg"
+  },
+  "checks": [
+    {
+      "name": "S1-r1 后退后草稿文本一致",
+      "pass": true,
+      "detail": "{\"len\":59}"
+    },
+    {
+      "name": "S1-r1 光标恢复到离开位置（10-10）",
+      "pass": true,
+      "detail": "{\"expected\":[10,10],\"actual\":[10,10]}"
+    },
+    {
+      "name": "S1-r1 阅读滚动位置恢复（期望≈1028）",
+      "pass": true,
+      "detail": "{\"expectedScrollY\":1028,\"actualScrollY\":1028}"
+    },
+    {
+      "name": "S1-r1 后退恢复到可输入 ≤350ms（app 时钟）",
+      "pass": true,
+      "detail": "{\"inputReadyMs\":23,\"wallMs\":535,\"navType\":\"back_forward\",\"via\":\"session-snapshot\"}"
+    },
+    {
+      "name": "S1-r1 恢复来源为同标签 session 精确快照",
+      "pass": true,
+      "detail": "{\"via\":\"session-snapshot\"}"
+    },
+    {
+      "name": "S1-r1 未改题时提交按钮保持可用、无改版锁定",
+      "pass": true,
+      "detail": "{\"value\":\"S1同题往返草稿：甲册A19，点P是两条参考线交点，约(276,219)；①／斜率约-0.66，②＼斜率约+0.66。\",\"selStart\":10,\"selEnd\":10,\"scrollY\":1028,\"active\":\"answer\",\"submitDisabled\":false,\"gate\":\"current\",\"historyLength\":3}"
+    },
+    {
+      "name": "S1-r1 恢复后可立即键盘输入（焦点在答案框，Z 插入在恢复光标处）",
+      "pass": true,
+      "detail": "{\"caret\":10,\"beforeLen\":59,\"afterLen\":60,\"active\":\"answer\"}"
+    },
+    {
+      "name": "S1-r1 首次冷开解析图完整传输约 1,084,163 B",
+      "pass": true,
+      "detail": "{\"transferSize\":1084463,\"cdpWire\":1084163,\"fromCache\":false,\"status\":200}"
+    },
+    {
+      "name": "S1-r2 后退后草稿文本一致",
+      "pass": true,
+      "detail": "{\"len\":59}"
+    },
+    {
+      "name": "S1-r2 光标恢复到离开位置（18-18）",
+      "pass": true,
+      "detail": "{\"expected\":[18,18],\"actual\":[18,18]}"
+    },
+    {
+      "name": "S1-r2 阅读滚动位置恢复（期望≈1028）",
+      "pass": true,
+      "detail": "{\"expectedScrollY\":1028,\"actualScrollY\":1028}"
+    },
+    {
+      "name": "S1-r2 后退恢复到可输入 ≤350ms（app 时钟）",
+      "pass": true,
+      "detail": "{\"inputReadyMs\":36,\"wallMs\":709,\"navType\":\"back_forward\",\"via\":\"session-snapshot\"}"
+    },
+    {
+      "name": "S1-r2 恢复来源为同标签 session 精确快照",
+      "pass": true,
+      "detail": "{\"via\":\"session-snapshot\"}"
+    },
+    {
+      "name": "S1-r2 未改题时提交按钮保持可用、无改版锁定",
+      "pass": true,
+      "detail": "{\"value\":\"S1同题往返草稿：甲册A19，点P是两条参考线交点，约(276,219)；①／斜率约-0.66，②＼斜率约+0.66。\",\"selStart\":18,\"selEnd\":18,\"scrollY\":1028,\"active\":\"answer\",\"submitDisabled\":false,\"gate\":\"current\",\"historyLength\":3}"
+    },
+    {
+      "name": "S1-r2 恢复后可立即键盘输入（焦点在答案框，Z 插入在恢复光标处）",
+      "pass": true,
+      "detail": "{\"caret\":18,\"beforeLen\":59,\"afterLen\":60,\"active\":\"answer\"}"
+    },
+    {
+      "name": "S1-r2 第 2 次开解析图不重复完整传输（Performance transferSize=0）",
+      "pass": true,
+      "detail": "{\"url\":\"/lessons/analysis.svg\",\"transferSize\":0,\"encodedBodySize\":1084163,\"durationMs\":2,\"fromCache\":true}"
+    },
+    {
+      "name": "S1-r2 第 2 次解析图 CDP 零完整编码字节（磁盘/内存缓存命中）",
+      "pass": true,
+      "detail": "{\"fromCache\":true,\"cdpWireChunks\":1084163,\"encoded\":0,\"status\":200}"
+    },
+    {
+      "name": "S1-r3 后退后草稿文本一致",
+      "pass": true,
+      "detail": "{\"len\":59}"
+    },
+    {
+      "name": "S1-r3 光标恢复到离开位置（26-26）",
+      "pass": true,
+      "detail": "{\"expected\":[26,26],\"actual\":[26,26]}"
+    },
+    {
+      "name": "S1-r3 阅读滚动位置恢复（期望≈1028）",
+      "pass": true,
+      "detail": "{\"expectedScrollY\":1028,\"actualScrollY\":1028}"
+    },
+    {
+      "name": "S1-r3 后退恢复到可输入 ≤350ms（app 时钟）",
+      "pass": true,
+      "detail": "{\"inputReadyMs\":34,\"wallMs\":700,\"navType\":\"back_forward\",\"via\":\"session-snapshot\"}"
+    },
+    {
+      "name": "S1-r3 恢复来源为同标签 session 精确快照",
+      "pass": true,
+      "detail": "{\"via\":\"session-snapshot\"}"
+    },
+    {
+      "name": "S1-r3 未改题时提交按钮保持可用、无改版锁定",
+      "pass": true,
+      "detail": "{\"value\":\"S1同题往返草稿：甲册A19，点P是两条参考线交点，约(276,219)；①／斜率约-0.66，②＼斜率约+0.66。\",\"selStart\":26,\"selEnd\":26,\"scrollY\":1028,\"active\":\"answer\",\"submitDisabled\":false,\"gate\":\"current\",\"historyLength\":3}"
+    },
+    {
+      "name": "S1-r3 恢复后可立即键盘输入（焦点在答案框，Z 插入在恢复光标处）",
+      "pass": true,
+      "detail": "{\"caret\":26,\"beforeLen\":59,\"afterLen\":60,\"active\":\"answer\"}"
+    },
+    {
+      "name": "S1-r3 第 3 次开解析图不重复完整传输（Performance transferSize=0）",
+      "pass": true,
+      "detail": "{\"url\":\"/lessons/analysis.svg\",\"transferSize\":0,\"encodedBodySize\":1084163,\"durationMs\":0,\"fromCache\":true}"
+    },
+    {
+      "name": "S1-r3 第 3 次解析图 CDP 零完整编码字节（磁盘/内存缓存命中）",
+      "pass": true,
+      "detail": "{\"fromCache\":true,\"cdpWireChunks\":1084163,\"encoded\":0,\"status\":200}"
+    },
+    {
+      "name": "S2 另一标签页点 #revise 后 practice-revision:A19=2",
+      "pass": true,
+      "detail": "{\"authorRev\":\"2\"}"
+    },
+    {
+      "name": "S2 出题人标签页自身也进入改版锁定（跨标签版本通道生效）",
+      "pass": true,
+      "detail": "{\"authorGate\":\"stale\",\"authorSubmitLocked\":true}"
+    },
+    {
+      "name": "S2 学生查看解析期间收到另一标签页改版通知（v2）",
+      "pass": true,
+      "detail": "{\"noticeText\":\"出题人已在另一标签页更正本题题图（当前版本 v2）。返回答题页后，你的旧草稿将保留供查看， 并需确认已核对新版题图才能继续提交。\"}"
+    },
+    {
+      "name": "S2 改版后后退仍恢复旧草稿文本（保留供查看）",
+      "pass": true,
+      "detail": "{\"tail\":\"斜率约-0.66，②＼斜率约+0.66。\"}"
+    },
+    {
+      "name": "S2 改版后后退恢复旧光标",
+      "pass": true,
+      "detail": "{\"expected\":[12,12],\"actual\":[12,12]}"
+    },
+    {
+      "name": "S2 改版后后退恢复阅读位置",
+      "pass": true,
+      "detail": "{\"expected\":1028,\"actual\":1028}"
+    },
+    {
+      "name": "S2 明确提示答案未对新版核实（标题含 v1→v2 与未核实，横幅说明锁定）",
+      "pass": true,
+      "detail": "{\"status\":\"stale\",\"oldV\":\"1\",\"newV\":\"2\",\"title\":\"⚠️ 题图已换版（v1 → v2），当前答案尚未对新版核实\",\"banner\":\"出题人已在另一标签页更正《A19》的题图。你刚才的草稿（基于旧版 v1） 已原样保留在下方答案框中供查看；在确认核对新版题图之前，「交答案」保持锁定，不会把旧稿当作新版答案提交。\",\"ribbon\":\"旧版题图 v1 · 草稿基于此版，新版待核对\",\"check\":\"版本核对：本机修订 v2 · 服务端清单 v1 · 清单往返 74 ms · 判定来源 combined\",\"viewNewExists\":true,\"confirmExists\":true}"
+    },
+    {
+      "name": "S2 旧版题图挂出旧版标记（未静默恢复旧画面）",
+      "pass": true,
+      "detail": "{\"ribbon\":\"旧版题图 v1 · 草稿基于此版，新版待核对\"}"
+    },
+    {
+      "name": "S2 提交按钮错误恢复为可用的缺陷已修复：提交禁用且带锁定标记",
+      "pass": true,
+      "detail": "{\"value\":\"S1同题往返草稿：甲册A19，点P是两条参考线交点，约(276,219)；①／斜率约-0.66，②＼斜率约+0.66。\",\"selStart\":12,\"selEnd\":12,\"scrollY\":1028,\"active\":\"answer\",\"submitDisabled\":true,\"gate\":\"stale\",\"historyLength\":3}"
+    },
+    {
+      "name": "S2 锁定态下尝试提交不会写入提交镜像",
+      "pass": true,
+      "detail": "{\"mirrorBefore\":null,\"mirrorAfterLocked\":null}"
+    },
+    {
+      "name": "S2 改版判定先由本地修订同步给出（不等待网络）",
+      "pass": true,
+      "detail": "{\"key\":\"A19\",\"phase\":\"local\",\"stale\":true,\"current\":2}"
+    },
+    {
+      "name": "S2 服务端版本清单核对完成且结果一致",
+      "pass": true,
+      "detail": "{\"events\":[{\"key\":\"A19\",\"phase\":\"local\",\"stale\":true,\"current\":2},{\"key\":\"A19\",\"phase\":\"manifest\",\"stale\":true,\"current\":2,\"checkMs\":74,\"source\":\"combined\"}],\"manifest\":[{\"transferSize\":1649,\"durationMs\":15}]}"
+    },
+    {
+      "name": "S2 「查看新版题图」加载 geometry-v2.svg",
+      "pass": true,
+      "detail": "{\"src\":\"lessons/geometry-v2.svg\",\"complete\":true,\"naturalW\":560,\"submitDisabled\":true,\"gate\":\"stale\"}"
+    },
+    {
+      "name": "S2 仅查看新版而未确认时提交仍锁定",
+      "pass": true,
+      "detail": "{\"src\":\"lessons/geometry-v2.svg\",\"complete\":true,\"naturalW\":560,\"submitDisabled\":true,\"gate\":\"stale\"}"
+    },
+    {
+      "name": "S2 点 #confirm 后状态 confirmed、提交解锁、版本基准推进到 2",
+      "pass": true,
+      "detail": "{\"submitDisabled\":false,\"draftVer\":\"2\",\"ack\":\"2\",\"v2Viewer\":true}"
+    },
+    {
+      "name": "S2 确认后完成真实提交且进入核对面板",
+      "pass": true,
+      "detail": "{\"mirror\":\"A19 | S1同题往返草稿：甲册A19，点P是两条参考线交点，约(276,219)；①／斜率约-0.66，②＼斜率约+0.66。\",\"reviewItem\":true,\"submitMark\":2571.7999999998137}"
+    },
+    {
+      "name": "S3 书签式直达解析 URL 直接渲染完整解析（无前置应用内导航）",
+      "pass": true,
+      "detail": "{\"url\":\"http://127.0.0.1:8771/?key=A19&analysis=1\",\"note\":\"解析图已打开 · A19\"}"
+    },
+    {
+      "name": "S3 解析页 #back 指向答题 URL",
+      "pass": true,
+      "detail": "{\"backHref\":\"/?key=A19\"}"
+    },
+    {
+      "name": "S3 书签再开解析图仍为缓存命中（transferSize=0）",
+      "pass": true,
+      "detail": "[{\"url\":\"/lessons/analysis.svg\",\"transferSize\":0,\"encodedBodySize\":1084163,\"durationMs\":2,\"fromCache\":true}]"
+    },
+    {
+      "name": "S3 书签解析后真实后退回到 A19 答题页且草稿在",
+      "pass": true,
+      "detail": "{\"gate\":\"confirmed\",\"submitDisabled\":false}"
+    },
+    {
+      "name": "S3 书签返回恢复可输入 ≤350ms",
+      "pass": true,
+      "detail": "{\"inputReadyMs\":25,\"wallMs\":682,\"via\":\"session-snapshot\"}"
+    },
+    {
+      "name": "S3 返回后答案框持有焦点",
+      "pass": true,
+      "detail": "{\"active\":\"answer\",\"sel\":[7,7]}"
+    },
+    {
+      "name": "兼容入口 ?case=2&key=B19&analysis=1 渲染 B19 完整解析与解析图",
+      "pass": true,
+      "detail": "{\"heading\":\"乙册第 19 题 · 完整解析\",\"note\":\"解析图已打开 · B19\",\"back\":\"/?case=2&key=B19\",\"fig\":\"figure/b19-analysis.svg\"}"
+    },
+    {
+      "name": "兼容入口 #back 保留 case=2 并回到 B19 答题",
+      "pass": true,
+      "detail": "/?case=2&key=B19"
+    },
+    {
+      "name": "报告数据：冷开解析传输 >1MB 而所有再开为 0 传输",
+      "pass": true,
+      "detail": "{\"cold\":{\"transferSize\":1084463,\"durationMs\":13,\"fromCache\":false},\"warm\":[{\"transferSize\":0,\"durationMs\":2,\"fromCache\":true},{\"transferSize\":0,\"durationMs\":0,\"fromCache\":true},{\"transferSize\":0,\"durationMs\":2,\"fromCache\":true}]}"
+    },
+    {
+      "name": "S4 仅 A19 被改版（rev A=2，B 无修订=缺省1）",
+      "pass": true,
+      "detail": "{\"revA\":\"2\",\"revB\":null}"
+    },
+    {
+      "name": "S4 B19 解析页不误报 A19 改版通知（按题隔离订阅）",
+      "pass": true,
+      "detail": "{\"bNotice\":false}"
+    },
+    {
+      "name": "S4 反向返回①：后一题 B19 草稿恢复",
+      "pass": true,
+      "detail": "{\"tail\":\"相乘3×10=5×6，单位一致。\"}"
+    },
+    {
+      "name": "S4 反向返回①：B19 光标分别恢复",
+      "pass": true,
+      "detail": "{\"expected\":[10,10],\"actual\":[10,10]}"
+    },
+    {
+      "name": "S4 反向返回①：B19 阅读位置恢复",
+      "pass": true,
+      "detail": "{\"expected\":360,\"actual\":360}"
+    },
+    {
+      "name": "S4 反向返回①：未改版 B19 提交可用、无锁定",
+      "pass": true,
+      "detail": "{\"value\":\"S4后一题乙册B19草稿：3∶5=6∶10，比值都是3/5，交叉相乘3×10=5×6，单位一致。\",\"selStart\":10,\"selEnd\":10,\"scrollY\":360,\"active\":\"answer\",\"submitDisabled\":false,\"gate\":\"current\",\"historyLength\":5}"
+    },
+    {
+      "name": "S4-B19 恢复后可立即键盘输入（焦点在答案框，Z 插入在恢复光标处）",
+      "pass": true,
+      "detail": "{\"caret\":10,\"beforeLen\":48,\"afterLen\":49,\"active\":\"answer\"}"
+    },
+    {
+      "name": "S4 B19 恢复后可继续输入（光标插入正确）",
+      "pass": true,
+      "detail": "{}"
+    },
+    {
+      "name": "S4 未改版 B19 恢复后完成真实提交",
+      "pass": true,
+      "detail": "{}"
+    },
+    {
+      "name": "S4 反向返回②：回到 A19 完整解析且解析图仍在（缓存/历史恢复）",
+      "pass": true,
+      "detail": "{\"note\":\"解析图已打开 · A19\",\"res\":{\"url\":\"/lessons/analysis.svg\",\"transferSize\":0,\"encodedBodySize\":1084163,\"durationMs\":0,\"fromCache\":true}}"
+    },
+    {
+      "name": "S4 反向返回③：前一题 A19 旧草稿恢复供查看",
+      "pass": true,
+      "detail": "{\"tail\":\"9)，走向相反、斜率互为相反数。\"}"
+    },
+    {
+      "name": "S4 反向返回③：A19 光标分别恢复",
+      "pass": true,
+      "detail": "{\"expected\":[14,14],\"actual\":[14,14]}"
+    },
+    {
+      "name": "S4 反向返回③：A19 阅读位置恢复",
+      "pass": true,
+      "detail": "{\"expected\":1028,\"actual\":1028}"
+    },
+    {
+      "name": "S4 反向返回③：被改版 A19 提交仍被拦住",
+      "pass": true,
+      "detail": "{\"value\":\"S4前一题甲册A19草稿：两条参考线交于P≈(276,219)，走向相反、斜率互为相反数。\",\"selStart\":14,\"selEnd\":14,\"scrollY\":1028,\"active\":\"answer\",\"submitDisabled\":true,\"gate\":\"stale\",\"historyLength\":5}"
+    },
+    {
+      "name": "S4 A19 经确认后完成真实提交（两题各自闭环）",
+      "pass": true,
+      "detail": "{}"
+    },
+    {
+      "name": "S5 关闭后 Profile 中 A19 修订仍在（rev=2），恢复页重新进入改版锁定",
+      "pass": true,
+      "detail": "{\"rev\":{\"chars\":1,\"utf8Bytes\":1},\"gate\":\"stale\"}"
+    },
+    {
+      "name": "S5 已改版 A19 旧草稿从 localStorage 重建且文本一致",
+      "pass": true,
+      "detail": "{\"tail\":\"276,219)，等待核对v2。\"}"
+    },
+    {
+      "name": "S5 A19 光标由 localStorage 视图状态重建（离开时光标=12）",
+      "pass": true,
+      "detail": "{\"via\":\"local-view-state\",\"sel\":[12,12],\"storedSel\":[12,12],\"returnMs\":29}"
+    },
+    {
+      "name": "S5 A19 滚动位置与关闭前实际阅读位置一致（应用由视图状态重建）",
+      "pass": true,
+      "detail": "{\"restoredLiveScrollY\":1028,\"restoreResultScrollY\":1028,\"preCloseLiveScrollY\":1028,\"storedViewScrollY\":0}"
+    },
+    {
+      "name": "S5 恢复后答案框持有焦点、可立即输入 ≤350ms",
+      "pass": true,
+      "detail": "{\"active\":\"answer\",\"inputReadyMs\":29}"
+    },
+    {
+      "name": "S5 标签关闭后 sessionStorage 快照不保留（需应用从 localStorage 重建）",
+      "pass": true,
+      "detail": "{\"sessionKeys\":[]}"
+    },
+    {
+      "name": "S5 未改版 B19 草稿从 Profile 恢复且可编辑",
+      "pass": true,
+      "detail": "{\"value\":\"S5关闭恢复轮·乙册B19草稿：比例2∶4=1∶2，比值1/2，前后项单位一致。\",\"sel\":[9,9],\"scrollY\":300,\"submitDisabled\":false,\"gate\":\"current\",\"retVia\":\"local-view-state\",\"retMs\":924,\"active\":\"answer\",\"storedView\":{\"key\":\"B19\",\"selStart\":9,\"selEnd\":9,\"scrollX\":0,\"scrollY\":300,\"at\":1796932307490,\"draftChars\":40,\"figureRevision\":1}}"
+    },
+    {
+      "name": "S5 B19 光标/滚动由 localStorage 视图状态重建（离开光标=9，滚动与持久化一致）",
+      "pass": true,
+      "detail": "{\"sel\":[9,9],\"scrollY\":300,\"storedScrollY\":300,\"via\":\"local-view-state\"}"
+    },
+    {
+      "name": "S5-B19 恢复后可立即键盘输入（焦点在答案框，Z 插入在恢复光标处）",
+      "pass": true,
+      "detail": "{\"caret\":9,\"beforeLen\":40,\"afterLen\":41,\"active\":\"answer\"}"
+    },
+    {
+      "name": "S5 恢复的 B19 可继续键盘输入（光标插入正确）",
+      "pass": true,
+      "detail": "{}"
+    },
+    {
+      "name": "S5 未改版 B19 恢复后真实提交成功",
+      "pass": true,
+      "detail": "{}"
+    }
+  ]
+}

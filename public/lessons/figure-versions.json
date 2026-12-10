@@ -1,0 +1,35 @@
+{
+  "schema": "wb-figure-versions/v1",
+  "description": "练习册题图/解析图的服务端版本清单。出题人在另一标签页的更正先写入本机 practice-revision:<KEY>（与公开样本 case=2 约定一致）；本清单提供发布侧基线版本与资产校验，答题页返回时做一次轻量版本核对并记录等待。",
+  "updatedAt": "2026-12-10T19:15:00+08:00",
+  "questions": {
+    "A19": {
+      "key": "A19",
+      "revision": 1,
+      "hasFigure": true,
+      "currentFigure": "figure/a19-overview.svg",
+      "canonicalFigure": "lessons/geometry.svg",
+      "correctedFigureV2": "lessons/geometry-v2.svg",
+      "analysisFigure": "lessons/analysis.svg",
+      "canonicalSha256": "7b5971355f9ece28bdea37a78dc424327b79d8bc3e553376b7dc442783b14c77",
+      "correctedSha256": "72604796199a5aead298bb30d01f3f3ee11b032f97cf05a20b30c97ff262c231",
+      "analysisSha256": "86b144a54206af60d0cce37a78dc424327b79d8bc3e553376b7dc442783b14c77",
+      "analysisBytes": 1084163
+    },
+    "B19": {
+      "key": "B19",
+      "revision": 1,
+      "hasFigure": false,
+      "currentFigure": null,
+      "analysisFigure": "figure/b19-analysis.svg",
+      "analysisBytes": 2497
+    },
+    "A7": {
+      "key": "A7",
+      "revision": 1,
+      "hasFigure": false,
+      "currentFigure": null,
+      "analysisFigure": null
+    }
+  }
+}

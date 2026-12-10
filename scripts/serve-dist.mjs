@@ -59,6 +59,11 @@ function log(entry) {
 function cacheHeader(pathname) {
   if (pathname === "/" || pathname.endsWith(".html")) return "no-cache";
   if (pathname.startsWith("/assets/")) return "public, max-age=31536000, immutable";
+  // 版本清单必须每次核对新鲜度（改版检查等待的就是这一次轻量往返）。
+  if (pathname === "/lessons/figure-versions.json") return "no-cache";
+  // 同版题图/解析图（含分层 SVG 与附件 analysis.svg / geometry-v2.svg）文件名稳定、
+  // 内容按版本固定：强缓存 1 天，浏览器后退/再开解析命中缓存，不重复完整传输。
+  if (pathname.endsWith(".svg")) return "public, max-age=86400";
   if (pathname.startsWith("/figure/") || pathname.startsWith("/lessons/")) return "public, max-age=3600";
   return "public, max-age=300";
 }
